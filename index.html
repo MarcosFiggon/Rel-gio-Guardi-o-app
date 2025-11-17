@@ -2,16 +2,20 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guardiã - Intelbras</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- O index.html precisa do style.css para funcionar -->
+    <link rel="stylesheet" href="style.css"> 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body>
-    <!-- Tela Principal -->
+
+    <!-- ================================== -->
+    <!-- Tela Principal (Home) -->
+    <!-- ================================== -->
     <div id="home" class="screen active">
         <header class="app-header">
             <div class="header-content">
@@ -20,12 +24,7 @@
                     <span class="brand">Intelbras</span>
                 </div>
 
-                <!--
-                  --- MUDANÇA IMPORTANTE AQUI ---
-                  Adicionamos o onclick="conectarAoRelogio()"
-                  Isso chama a nova função no app.js e inicia a conexão.
-                  Adicionamos um 'title' e 'cursor: pointer' para o usuário saber que é clicável.
-                -->
+                <!-- ESTE É O BOTÃO DE CONEXÃO BLUETOOTH -->
                 <div class="connection-status" 
                      onclick="conectarAoRelogio()" 
                      style="cursor: pointer; user-select: none;" 
@@ -34,7 +33,6 @@
                     <span class="material-icons bluetooth-icon connected">bluetooth_connected</span>
                     <span class="status-text">Conectado</span>
                 </div>
-                <!-- --- FIM DA MUDANÇA --- -->
 
             </div>
         </header>
@@ -64,11 +62,6 @@
                     <p>Personalizar o aplicativo</p>
                 </div>
 
-                <!--
-                  NOTA: Este botão de "Simular Alerta" ainda vai funcionar.
-                  Ele é bom para testar o modal. Mas o alerta REAL agora
-                  também vai disparar o mesmo modal.
-                -->
                 <div class="feature-card emergency-card" onclick="simularAlerta()">
                     <span class="material-icons">warning</span>
                     <h3>Simular Alerta</h3>
@@ -78,42 +71,224 @@
         </main>
     </div>
 
+    <!-- ================================== -->
     <!-- Tela Contatos -->
-    <!-- ... (Todo o resto do index.html original continua aqui, sem NENHUMA alteração) ... -->
+    <!-- ================================== -->
     <div id="contatos" class="screen">
-        <!-- ... -->
+        <header class="screen-header">
+            <button class="back-btn" onclick="showScreen('home')">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h2>Contatos de Emergência</h2>
+        </header>
+
+        <main class="main-content">
+            <div class="contacts-list" id="contactsList">
+                <!-- Contatos serão inseridos via JavaScript -->
+            </div>
+
+            <button class="fab" onclick="showAddContactModal()">
+                <span class="material-icons">add</span>
+            </button>
+        </main>
     </div>
 
+    <!-- ================================== -->
     <!-- Tela Histórico -->
+    <!-- ================================== -->
     <div id="historico" class="screen">
-        <!-- ... -->
+        <header class="screen-header">
+            <button class="back-btn" onclick="showScreen('home')">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h2>Histórico de Alertas</h2>
+        </header>
+
+        <main class="main-content">
+            <div class="history-list" id="historyList">
+                <!-- Histórico será inserido via JavaScript -->
+            </div>
+        </main>
     </div>
 
+    <!-- ================================== -->
     <!-- Tela Configurações -->
+    <!-- ================================== -->
     <div id="configuracoes" class="screen">
-        <!-- ... -->
+        <header class="screen-header">
+            <button class="back-btn" onclick="showScreen('home')">
+                <span class="material-icons">arrow_back</span>
+            </button>
+            <h2>Configurações</h2>
+        </header>
+
+        <main class="main-content">
+            <div class="config-section">
+                <div class="form-group">
+                    <label class="form-label">Mensagem de Emergência</label>
+                    <textarea class="form-control" id="mensagemPadrao" rows="3">Estou em situação de risco e preciso de ajuda urgente!</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Intensidade da Vibração</label>
+                    <div class="slider-container">
+                        <input type="range" id="vibracao" min="0" max="100" value="80" class="slider">
+                        <span class="slider-value">80%</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-item">
+                        <label>Geolocalização Ativa</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="geolocalizacao" checked>
+                            <label for="geolocalizacao"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="instructions-section">
+                    <h3>Como usar o Relógio Guardiã</h3>
+                    <div class="instruction-card correct-instruction">
+                        <span class="material-icons">touch_app</span>
+                        <div>
+                            <strong>Para enviar alerta de emergência:</strong>
+                            <p>Pressione o botão oculto <strong>3 vezes consecutivas</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="instruction-card correct-instruction">
+                        <span class="material-icons">timer</span>
+                        <div>
+                            <strong>Para cancelar um alerta:</strong>
+                            <p>Pressione e segure o botão por <strong>3 segundos</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn--outline" onclick="showAboutModal()">
+                    Sobre o Guardiã
+                </button>
+            </div>
+        </main>
     </div>
 
+    <!-- ================================== -->
     <!-- Modal Adicionar Contato -->
+    <!-- ================================== -->
     <div id="addContactModal" class="modal hidden">
-        <!-- ... -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Contato</h3>
+                <button class="modal-close" onclick="hideAddContactModal()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Nome</label>
+                    <input type="text" id="contactName" class="form-control" placeholder="Digite o nome">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Telefone</label>
+                    <input type="tel" id="contactPhone" class="form-control" placeholder="(11) 99999-9999">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--secondary" onclick="hideAddContactModal()">Cancelar</button>
+                <button class="btn btn--primary" onclick="addContact()">Adicionar</button>
+            </div>
+        </div>
     </div>
 
+    <!-- ================================== -->
     <!-- Modal Alerta Ativo -->
+    <!-- ESTE É O ELEMENTO QUE ESTAVA FALTANDO -->
+    <!-- ================================== -->
     <div id="alertModal" class="modal hidden">
-        <!-- ... -->
+        <div class="modal-content alert-modal">
+            <div class="alert-header">
+                <span class="material-icons alert-icon">warning</span>
+                <h3>Alerta Enviado com Sucesso</h3>
+            </div>
+            <div class="modal-body">
+                <p class="alert-message">Seus contatos de emergência foram notificados!</p>
+                
+                <div class="notified-contacts">
+                    <h4>Contatos Notificados:</h4>
+                    <!-- ESTA É A ID="notifiedList" QUE ESTAVA DANDO O ERRO "NULL" -->
+                    <div id="notifiedList"></div>
+                </div>
+
+                <div class="location-info">
+                    <span class="material-icons">location_on</span>
+                    <!-- ESTA É A ID="currentLocation" -->
+                    <span id="currentLocation">Obtendo localização...</span>
+                </div>
+
+                <div class="cancel-instruction">
+                    <p><strong>Para cancelar o alerta:</strong></p>
+                    <p>Pressione e segure o botão do relógio por 3 segundos</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--error" onclick="cancelarAlerta()">Cancelar Alerta</button>
+            </div>
+        </div>
     </div>
 
+    <!-- ================================== -->
     <!-- Modal Sobre -->
+    <!-- ================================== -->
     <div id="aboutModal" class="modal hidden">
-        <!-- ... -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Sobre o Guardiã</h3>
+                <button class="modal-close" onclick="hideAboutModal()">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>O Guardiã é um relógio inteligente de segurança da Intelbras, projetado para proporcionar tranquilidade e proteção em situações de emergência.</p>
+                
+                <p><strong>Características principais:</strong></p>
+                <ul>
+                    <li>Botão de emergência discreto</li>
+                    <li>Conectividade Bluetooth</li>
+                    <li>Localização GPS integrada</li>
+                    <li>Notificação automática de contatos</li>
+                    <li>Design resistente e elegante</li>
+                </ul>
+
+                <p><strong>Versão:</strong> 1.0.0</p>
+                <p><strong>Intelbras © 2025</strong></p>
+            </div>
+        </div>
     </div>
 
-    <!-- Bottom Navigation -->
+    <!-- ================================== -->
+    <!-- Navegação Inferior -->
+    <!-- ================================== -->
     <nav class="bottom-nav">
-        <!-- ... -->
+        <button class="nav-item active" onclick="showScreen('home')" data-screen="home">
+            <span class="material-icons">home</span>
+            <span>Início</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('contatos')" data-screen="contatos">
+            <span class="material-icons">contacts</span>
+            <span>Contatos</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('historico')" data-screen="historico">
+            <span class="material-icons">history</span>
+            <span>Histórico</span>
+        </button>
+        <button class="nav-item" onclick="showScreen('configuracoes')" data-screen="configuracoes">
+            <span class="material-icons">settings</span>
+            <span>Config</span>
+        </button>
     </nav>
 
+    <!-- O index.html precisa do app.js para funcionar -->
     <script src="app.js"></script>
 </body>
 </html>

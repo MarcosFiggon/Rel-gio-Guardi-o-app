@@ -291,7 +291,7 @@ function addContact() {
     }
     
     const newContact = {
-        id: Math.max(...appData.contatos.map(c => c.id)) + 1,
+        id: Math.max(...(appData.contatos.length > 0 ? appData.contatos.map(c => c.id) : [0])) + 1,
         nome: name,
         telefone: phone,
         temApp: Math.random() > 0.5 // Random for demonstration
@@ -408,24 +408,27 @@ function simularAlerta() {
 
 function showClickFeedback() {
     // Visual feedback for button simulation
-    const button = event.target.closest('.emergency-card');
-    if (button) {
-        let clickCount = 0;
-        const originalText = button.querySelector('h3').textContent;
-        
-        const clickInterval = setInterval(() => {
-            clickCount++;
-            button.querySelector('h3').textContent = `Clique ${clickCount}/3`;
+    // Verifica se o evento existe e tem um alvo
+    if (event && event.target) {
+        const button = event.target.closest('.emergency-card');
+        if (button) {
+            let clickCount = 0;
+            const originalText = button.querySelector('h3').textContent;
             
-            if (clickCount >= 3) {
-                clearInterval(clickInterval);
-                button.querySelector('h3').textContent = 'Enviando...';
+            const clickInterval = setInterval(() => {
+                clickCount++;
+                button.querySelector('h3').textContent = `Clique ${clickCount}/3`;
                 
-                setTimeout(() => {
-                    button.querySelector('h3').textContent = originalText;
-                }, 2000);
-            }
-        }, 300);
+                if (clickCount >= 3) {
+                    clearInterval(clickInterval);
+                    button.querySelector('h3').textContent = 'Enviando...';
+                    
+                    setTimeout(() => {
+                        button.querySelector('h3').textContent = originalText;
+                    }, 2000);
+                }
+            }, 300);
+        }
     }
 }
 
@@ -472,32 +475,35 @@ function cancelarAlerta() {
     if (!alertActive) return;
     
     // Simulate hold for 3 seconds
-    const button = event.target;
-    const originalText = button.textContent;
-    
-    button.textContent = 'Segure por 3 segundos...';
-    button.style.background = '#ff9800';
-    button.disabled = true;
-    
-    let countdown = 3;
-    const countdownInterval = setInterval(() => {
-        countdown--;
-        button.textContent = `Segurando... ${countdown}s`;
+    // Verifica se o evento existe e tem um alvo
+    if (event && event.target) {
+        const button = event.target;
+        const originalText = button.textContent;
         
-        if (countdown <= 0) {
-            clearInterval(countdownInterval);
-            button.textContent = 'Alerta Cancelado!';
-            button.style.background = '#4caf50';
+        button.textContent = 'Segure por 3 segundos...';
+        button.style.background = '#ff9800';
+        button.disabled = true;
+        
+        let countdown = 3;
+        const countdownInterval = setInterval(() => {
+            countdown--;
+            button.textContent = `Segurando... ${countdown}s`;
             
-            setTimeout(() => {
-                hideAlertModal();
-                button.textContent = originalText;
-                button.style.background = '#ff4444';
-                button.disabled = false;
-                alertActive = false;
-            }, 1500);
-        }
-    }, 1000);
+            if (countdown <= 0) {
+                clearInterval(countdownInterval);
+                button.textContent = 'Alerta Cancelado!';
+                button.style.background = '#4caf50';
+                
+                setTimeout(() => {
+                    hideAlertModal();
+                    button.textContent = originalText;
+                    button.style.background = '#ff4444';
+                    button.disabled = false;
+                    alertActive = false;
+                }, 1500);
+            }
+        }, 1000);
+    }
 }
 
 function hideAlertModal() {
@@ -660,7 +666,10 @@ window.addEventListener('error', function(event) {
     console.error('Erro na aplicação:', event.error);
 });
 
-// Service worker registration (for PWA functionality)
+
+// --- MUDANÇA IMPORTANTE AQUI ---
+// Comentamos o registro do Service Worker que estava causando o erro 404
+/*
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', function() {
         navigator.serviceWorker.register('/sw.js')
@@ -672,6 +681,9 @@ if ('serviceWorker' in navigator) {
             });
     });
 }
+*/
+// --- FIM DA MUDANÇA ---
+
 
 // Export functions for global access
 window.showScreen = showScreen;

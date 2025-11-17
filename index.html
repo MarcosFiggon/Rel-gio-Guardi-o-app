@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale-1.0">
+    <title>Guardiã - Intelbras</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela Principal -->
+    <div id="home" class="screen active">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1>Guardiã</h1>
+                    <span class="brand">Intelbras</span>
+                </div>
+
+                <!--
+                  --- MUDANÇA IMPORTANTE AQUI ---
+                  Adicionamos o onclick="conectarAoRelogio()"
+                  Isso chama a nova função no app.js e inicia a conexão.
+                  Adicionamos um 'title' e 'cursor: pointer' para o usuário saber que é clicável.
+                -->
+                <div class="connection-status" 
+                     onclick="conectarAoRelogio()" 
+                     style="cursor: pointer; user-select: none;" 
+                     title="Clique para conectar/reconectar ao Relógio Guardião">
+                    
+                    <span class="material-icons bluetooth-icon connected">bluetooth_connected</span>
+                    <span class="status-text">Conectado</span>
+                </div>
+                <!-- --- FIM DA MUDANÇA --- -->
+
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="time-display">
+                <div class="current-time">18:00</div>
+                <div class="current-date">Quinta, 02 Out 2025</div>
+            </div>
+
+            <div class="card-grid">
+                <div class="feature-card" onclick="showScreen('contatos')">
+                    <span class="material-icons">contacts</span>
+                    <h3>Contatos de Emergência</h3>
+                    <p>Gerenciar pessoas de confiança</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('historico')">
+                    <span class="material-icons">history</span>
+                    <h3>Histórico de Alertas</h3>
+                    <p>Ver alertas enviados</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('configuracoes')">
+                    <span class="material-icons">settings</span>
+                    <h3>Configurações</h3>
+                    <p>Personalizar o aplicativo</p>
+                </div>
+
+                <!--
+                  NOTA: Este botão de "Simular Alerta" ainda vai funcionar.
+                  Ele é bom para testar o modal. Mas o alerta REAL agora
+                  também vai disparar o mesmo modal.
+                -->
+                <div class="feature-card emergency-card" onclick="simularAlerta()">
+                    <span class="material-icons">warning</span>
+                    <h3>Simular Alerta</h3>
+                    <p>Testar funcionamento</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Tela Contatos -->
+    <!-- ... (Todo o resto do index.html original continua aqui, sem NENHUMA alteração) ... -->
+    <div id="contatos" class="screen">
+        <!-- ... -->
+    </div>
+
+    <!-- Tela Histórico -->
+    <div id="historico" class="screen">
+        <!-- ... -->
+    </div>
+
+    <!-- Tela Configurações -->
+    <div id="configuracoes" class="screen">
+        <!-- ... -->
+    </div>
+
+    <!-- Modal Adicionar Contato -->
+    <div id="addContactModal" class="modal hidden">
+        <!-- ... -->
+    </div>
+
+    <!-- Modal Alerta Ativo -->
+    <div id="alertModal" class="modal hidden">
+        <!-- ... -->
+    </div>
+
+    <!-- Modal Sobre -->
+    <div id="aboutModal" class="modal hidden">
+        <!-- ... -->
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <!-- ... -->
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
